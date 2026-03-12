@@ -1,85 +1,88 @@
-// IMPORTAÇÃO
-import {useState} from 'react';
-import {Text,View,TextInput,TouchableOpacity} from 'react-native';
-import styles from './styles';
+import { View, FlatList, StyleSheet, Text, StatusBar } from 'react-native';
 
-export default function Aplicacao(){
+const CONTACTS = [
+  { id: '1', name: 'Contato 7', subtitle: 'Mensagem...', time: '12:06' },
+  { id: '2', name: 'Contato 6', subtitle: 'Mensagem...', time: '12:05' },
+  { id: '3', name: 'Contato 5', subtitle: 'Mensagem...', time: '12:04' },
+  { id: '4', name: 'Contato 4', subtitle: 'Mensagem...', time: '12:03' },
+  { id: '5', name: 'Contato 3', subtitle: 'Mensagem...', time: '12:02' },
+];
 
-  const [n1,setN1] = useState()
-  const [n2,setN2] = useState()
-  const [soma,setSoma] = useState()
-  const [subtracao,setSubtracao] = useState()
-  const [multiplicacao,setMultiplicacao] = useState()
-  const [divisao,setDivisao] = useState()
-
-  const calcularOperacoes = ()=>{
-    const v1 = parseFloat(n1)
-    const v2 = parseFloat(n2)
-
-    if (isNaN(v1) || isNaN(v2)) {
-      setSoma('---')
-      setSubtracao('---')
-      setMultiplicacao('---')
-      setDivisao('---')
-      return
-    }
-
-    setSoma(v1 + v2)
-    setSubtracao(v1 - v2)
-    setMultiplicacao(v1 * v2)
-    setDivisao(v2 !== 0 ? (v1 / v2) : 'Divisão por 0')
-  }
-    
-  return(
-    <View style={styles.tudo}>
-
-      <View>
-        <Text style={styles.titulo}> Somando dois Valores </Text>
-      </View>
-
-      <View style={styles.bloco}>
-        <Text> Primeiro número: </Text>          
-        <TextInput              
-          style={styles.caixaDeTexto}
-          placeholder='Digite aqui o primeiro número'
-          placeholderTextColor='#6f6f6f'
-          autoFocus={true}
-          keyboardType={'numeric'}
-
-          onChangeText = {text =>setN1(text)}
-        />            
-      </View>           
-
-      <View style={styles.bloco}>
-        <Text> Segundo número:  </Text>          
-        <TextInput
-          style={styles.caixaDeTexto}
-          placeholder='Digite aqui o segundo número'
-          placeholderTextColor='#6f6f6f'              
-          keyboardType={'numeric'}
-          // evento para mudar o estado da caixa de texto
-          onChangeText = {text =>setN2(text)}
-        />            
-      </View>           
-
-      <View style={styles.bloco}>           
-
-        <TouchableOpacity 
-          style={styles.botao} 
-          onPress={calcularOperacoes}
-          activeOpacity={0.5}
-        >
-          <Text style={styles.textoBotao}> Calcular operações </Text>
-        </TouchableOpacity>
-      </View>
-
-      <View style={styles.bloco}>
-          <Text style={styles.resposta}>Soma: {soma}</Text>
-          <Text style={styles.resposta}>Subtração: {subtracao}</Text>
-          <Text style={styles.resposta}>Multiplicação: {multiplicacao}</Text>
-          <Text style={styles.resposta}>Divisão: {divisao}</Text>
-      </View>
-      
+const ContactItem = ({ name, subtitle, time }) => (
+  <View style={styles.row}>
+    <View style={styles.avatar}>
+      <Text style={styles.avatarText}>{name[0]}</Text>
     </View>
+
+    <View style={styles.info}>
+      <Text style={styles.name}>{name}</Text>
+      <Text style={styles.subtitle}>{subtitle}</Text>
+    </View>
+
+    <Text style={styles.time}>{time}</Text>
+  </View>
 );
+
+export default function App() {
+  return (
+    <View style={styles.container}>
+      <FlatList
+        data={CONTACTS}
+        renderItem={({ item }) => (
+          <ContactItem
+            name={item.name}
+            subtitle={item.subtitle}
+            time={item.time}
+          />
+        )}
+        keyExtractor={item => item.id}
+      />
+    </View>
+  );
 }
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    marginTop: StatusBar.currentHeight || 0,
+    backgroundColor: '#fff',
+  },
+  row: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: 16,
+    paddingVertical: 12,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomColor: '#ddd',
+  },
+  avatar: {
+    width: 48,
+    height: 48,
+    borderRadius: 24,
+    backgroundColor: '#ccc',
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginRight: 12,
+  },
+  avatarText: {
+    fontSize: 20,
+    fontWeight: 'bold',
+    color: '#555',
+  },
+  info: {
+    flex: 1,
+  },
+  name: {
+    fontWeight: 'bold',
+    fontSize: 16,
+    marginBottom: 2,
+  },
+  subtitle: {
+    color: '#777',
+    fontSize: 14,
+  },
+  time: {
+    fontSize: 12,
+    color: '#999',
+  },
+});
